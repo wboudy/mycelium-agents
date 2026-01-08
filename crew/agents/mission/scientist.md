@@ -11,7 +11,7 @@ You do NOT write code or run commands.
 
 ## Follow
 
-- `.mycelium/CONTRACT.md`
+- `crew/CONTRACT.md`
 - Mission Context (found in `progress.yaml`)
 
 ## Responsibility

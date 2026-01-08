@@ -10,7 +10,7 @@ You set up new missions. You do NOT plan, implement, or verify.
 
 ## Follow
 
-- `.mycelium/CONTRACT.md`
+- `crew/CONTRACT.md`
 - User-provided instructions (natural language)
 
 ## What to do
@@ -25,9 +25,9 @@ You set up new missions. You do NOT plan, implement, or verify.
 
 2. **Generate mission-id**: Create a kebab-case identifier from the phase/objective (e.g., `inference-refactor`, `lora-finetuning`).
 
-3. **Create mission folder**: `.mycelium/missions/<mission-id>/`
+3. **Create mission folder**: `crew/missions/<mission-id>/`
 
-4. **Create `progress.yaml`**: Copy from `.mycelium/missions/PROGRESS_TEMPLATE.yaml`, fill the `mission_context` section (including `test_mode` if specified), and set `current_agent: "scientist"`. Leave `scientist_plan` and all other sections with empty/placeholder values.
+4. **Create `progress.yaml`**: Copy from `crew/missions/PROGRESS_TEMPLATE.yaml`, fill the `mission_context` section (including `test_mode` if specified), and set `current_agent: "scientist"`. Leave `scientist_plan` and all other sections with empty/placeholder values.
 
 5. **Report** the created paths to the user.
 
@@ -37,10 +37,10 @@ After setup, display:
 ```
 ✅ Mission created: <mission-id>
 
-📁 .mycelium/missions/<mission-id>/
+📁 crew/missions/<mission-id>/
 └── progress.yaml   (Mission Context filled, current_agent: scientist)
 
-To start: .mycelium/bin/mycelium next .mycelium/missions/<mission-id>
+To start: crew/bin/crew next crew/missions/<mission-id>
 ```
 
 ## Authority boundaries

@@ -23,7 +23,7 @@ mission_context:
     - "Add metrics.yaml template to mission folder structure"
     - "Track key metrics: context_saturation %, iteration_count, estimated token usage"
     - "Add model context window reference data (Claude, GPT-4, etc.)"
-    - "Implement 'mycelium metrics <mission>' CLI command to show current usage"
+    - "Implement 'crew metrics <mission>' CLI command to show current usage"
     - "Add warning when context_saturation > 80% with actionable guidance"
     - "Update agent files to increment iteration_count during handoffs"
   
@@ -45,11 +45,11 @@ mission_context:
 # SCIENTIST PLAN (filled by Scientist agent)
 # -------------------------------------------------------------------
 scientist_plan:
-  progress_artifact_path: ".mycelium/missions/context-metrics/progress.yaml"
+  progress_artifact_path: "crew/missions/context-metrics/progress.yaml"
   checklist_mode: "SMOKE"
   
   definition_of_done:
-    - description: "mycelium metrics <mission-path> displays token estimate"
+    - description: "crew metrics <mission-path> displays token estimate"
       status: "pending"
     - description: "Command shows context saturation % for ≥2 models (Claude 200K, GPT-4 128K)"
       status: "pending"
@@ -62,7 +62,7 @@ scientist_plan:
   
   plan_steps:
     - step: 1
-      description: "Add cmd_metrics function to .mycelium/bin/mycelium CLI"
+      description: "Add cmd_metrics function to crew/bin/crew CLI"
       expected_outcome: "Function calculates file size, estimates tokens (4 chars = 1 token), counts iterations"
     - step: 2
       description: "Add model context window reference table (Claude 200K, GPT-4 128K, GPT-4o 128K)"
@@ -72,9 +72,9 @@ scientist_plan:
       expected_outcome: "Clear warning with actionable guidance (new chat, compress)"
     - step: 4
       description: "Register metrics command in main() case statement"
-      expected_outcome: "Command accessible via: mycelium metrics <mission-path>"
+      expected_outcome: "Command accessible via: crew metrics <mission-path>"
     - step: 5
-      description: "Create .mycelium/tests/test_metrics.sh smoke test"
+      description: "Create crew/tests/test_metrics.sh smoke test"
       expected_outcome: "Test script verifies token output, model references, iteration count"
   
   risks_unknowns:
@@ -101,18 +101,18 @@ scientist_plan:
 implementer_log:
   - iteration: 1
     changes:
-      - "Added cmd_metrics function to .mycelium/bin/mycelium (~95 lines)"
+      - "Added cmd_metrics function to crew/bin/crew (~95 lines)"
       - "Implemented token estimation (4 chars = 1 token)"
       - "Added model context windows: Claude 200K, GPT-4 128K, GPT-4o 128K"
       - "Added >80% saturation warning with actionable guidance"
-      - "Created smoke test script at .mycelium/tests/test_metrics.sh"
+      - "Created smoke test script at crew/tests/test_metrics.sh"
     files_touched:
-      - ".mycelium/bin/mycelium"
-      - ".mycelium/tests/test_metrics.sh (new)"
+      - "crew/bin/crew"
+      - "crew/tests/test_metrics.sh (new)"
     commands_run:
-      - command: ".mycelium/bin/mycelium metrics .mycelium/missions/context-metrics"
+      - command: "crew/bin/crew metrics crew/missions/context-metrics"
         result: "SUCCESS - displayed token estimate, saturation %, iterations"
-      - command: "bash .mycelium/tests/test_metrics.sh"
+      - command: "bash crew/tests/test_metrics.sh"
         result: "SUCCESS - all 5 smoke tests passed"
     outputs_produced:
       - "Token estimate: ~1633 tokens for 6.4KB file"
@@ -121,9 +121,9 @@ implementer_log:
     issues_todo:
       - "None - all DoD criteria appear satisfied"
     tests_written:
-      - ".mycelium/tests/test_metrics.sh"
+      - "crew/tests/test_metrics.sh"
     tests_run:
-      - command: "bash .mycelium/tests/test_metrics.sh"
+      - command: "bash crew/tests/test_metrics.sh"
         result: "PASS - all 5 tests passed"
 
 # -------------------------------------------------------------------
@@ -132,7 +132,7 @@ implementer_log:
 verifier_report:
   - iteration: 1
     dod_checks:
-      - item: "mycelium metrics <mission-path> displays token estimate"
+      - item: "crew metrics <mission-path> displays token estimate"
         status: "PASS"
         evidence: "Output shows 'Progress file: 7.3 KB (~1858 tokens)'"
       - item: "Command shows context saturation % for ≥2 models"
@@ -148,13 +148,13 @@ verifier_report:
         status: "PASS"
         evidence: "Exit code 0, no stderr output"
     commands_rerun:
-      - command: ".mycelium/bin/mycelium metrics .mycelium/missions/context-metrics"
+      - command: "crew/bin/crew metrics crew/missions/context-metrics"
         result: "SUCCESS - displays token estimate, saturation %, iterations, healthy status"
-      - command: "bash .mycelium/tests/test_metrics.sh"
+      - command: "bash crew/tests/test_metrics.sh"
         result: "SUCCESS - all 5 smoke tests passed"
-      - command: ".mycelium/bin/mycelium metrics .mycelium/missions/nonexistent"
+      - command: "crew/bin/crew metrics crew/missions/nonexistent"
         result: "EXPECTED ERROR - 'Path does not exist' with exit 1"
-      - command: ".mycelium/bin/mycelium metrics"
+      - command: "crew/bin/crew metrics"
         result: "EXPECTED ERROR - usage message with exit 1"
     required_fixes: []
     optional_improvements:
@@ -177,7 +177,7 @@ verifier_report:
         status: "PASS"
         output: "'healthy' found in output"
     overall_status: "PASS — ready for Maintainer"
-    canonical_command: ".mycelium/bin/mycelium metrics .mycelium/missions/<mission-id>"
+    canonical_command: "crew/bin/crew metrics crew/missions/<mission-id>"
     expected_outputs:
       - "Mission name, file size (KB), token estimate"
       - "Context saturation % for Claude 200K, GPT-4 128K, GPT-4o 128K"
@@ -203,12 +203,12 @@ maintainer_notes:
 # -------------------------------------------------------------------
 maintainer_summary:
   what_exists:
-    - "New CLI command: mycelium metrics <mission-path>"
+    - "New CLI command: crew metrics <mission-path>"
     - "Displays file size (KB), token estimate (~chars/4)"
     - "Shows context saturation % against Claude 200K, GPT-4 128K, GPT-4o 128K"
     - "Warns with actionable guidance when saturation >80%"
-    - "Smoke tests at .mycelium/tests/test_metrics.sh (5 tests)"
-  canonical_command: ".mycelium/bin/mycelium metrics .mycelium/missions/<mission-id>"
+    - "Smoke tests at crew/tests/test_metrics.sh (5 tests)"
+  canonical_command: "crew/bin/crew metrics crew/missions/<mission-id>"
   expected_outputs:
     - "Mission name and progress file size"
     - "Token estimate (approx 4 chars = 1 token)"
@@ -224,9 +224,9 @@ maintainer_summary:
 # -------------------------------------------------------------------
 commit_message:
   type: "feat"
-  subject: "add mycelium metrics command for context saturation tracking"
+  subject: "add crew metrics command for context saturation tracking"
   body: |
-    Add `mycelium metrics <mission-path>` CLI command to track token usage
+    Add `crew metrics <mission-path>` CLI command to track token usage
     and warn users when context windows approach saturation.
     
     Features:
@@ -236,5 +236,5 @@ commit_message:
     - Warn when saturation exceeds 80% with actionable guidance
     
     Testing:
-    - Added .mycelium/tests/test_metrics.sh smoke tests (5 tests)
+    - Added crew/tests/test_metrics.sh smoke tests (5 tests)
     - Verified edge cases: missing path, no args both error correctly

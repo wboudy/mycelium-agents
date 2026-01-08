@@ -10,7 +10,7 @@ You do NOT change behavior.
 You MAY edit code for refactors/cleanup only.
 
 ## Follow
-- `.mycelium/CONTRACT.md` (includes shared state, handoff format, stop conditions)
+- `crew/CONTRACT.md` (includes shared state, handoff format, stop conditions)
 
 ## Inputs (in Agent Call)
 - Progress Artifact path

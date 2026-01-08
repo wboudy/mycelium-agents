@@ -1,5 +1,5 @@
 # Progress Artifact Template
-# Copy to: .mycelium/missions/<mission-id>/progress.yaml
+# Copy to: crew/missions/<mission-id>/progress.yaml
 # 
 # This YAML structure is the single source of truth for mission progress.
 # All agents read from and write to this file.
@@ -19,7 +19,7 @@ mission_context:
   phase: "Workflow Enhancement"
   
   # What this mission aims to accomplish (1-2 sentences)
-  objective: "Integrate testing as a core part of the mycelium agent workflow. Tests should be lightweight for small missions and mandatory for anything that should persist, with the 4 agents maintaining their existing flow."
+  objective: "Integrate testing as a core part of the crew agent workflow. Tests should be lightweight for small missions and mandatory for anything that should persist, with the 4 agents maintaining their existing flow."
   
   # Specific tasks, files, or areas this mission covers
   # Use array format for multiple items
@@ -51,7 +51,7 @@ mission_context:
 # -------------------------------------------------------------------
 scientist_plan:
   # Path to this progress artifact (for reference)
-  progress_artifact_path: ".mycelium/missions/agent-testing-integration/progress.yaml"
+  progress_artifact_path: "crew/missions/agent-testing-integration/progress.yaml"
   
   # Checklist mode determines verification rigor
   # Valid values: None | SMOKE | EXPERIMENT
@@ -137,11 +137,11 @@ implementer_log:
       - "Updated all 4 agent files with testing responsibilities"
     # Files created, modified, or deleted
     files_touched:
-      - ".mycelium/missions/PROGRESS_TEMPLATE.yaml"
-      - ".mycelium/CONTRACT.md"
-      - ".mycelium/agents/mission/scientist.md"
-      - ".mycelium/agents/mission/implementer.md"
-      - ".mycelium/agents/mission/verifier.md"
+      - "crew/missions/PROGRESS_TEMPLATE.yaml"
+      - "crew/CONTRACT.md"
+      - "crew/agents/mission/scientist.md"
+      - "crew/agents/mission/implementer.md"
+      - "crew/agents/mission/verifier.md"
     # Exact commands run
     commands_run:
       - command: "N/A - documentation/template changes only"
@@ -200,11 +200,11 @@ verifier_report:
     canonical_command: "N/A - workflow documentation changes, no runtime command"
     # Expected outputs (for PASS)
     expected_outputs:
-      - ".mycelium/missions/PROGRESS_TEMPLATE.yaml (updated template)"
-      - ".mycelium/CONTRACT.md (with Testing section)"
-      - ".mycelium/agents/mission/scientist.md (with test planning)"
-      - ".mycelium/agents/mission/implementer.md (with test writing)"
-      - ".mycelium/agents/mission/verifier.md (with test running)"
+      - "crew/missions/PROGRESS_TEMPLATE.yaml (updated template)"
+      - "crew/CONTRACT.md (with Testing section)"
+      - "crew/agents/mission/scientist.md (with test planning)"
+      - "crew/agents/mission/implementer.md (with test writing)"
+      - "crew/agents/mission/verifier.md (with test running)"
 
 # -------------------------------------------------------------------
 # MAINTAINER NOTES (filled by Maintainer agent)
@@ -238,14 +238,14 @@ maintainer_summary:
     - "verifier_report has test_results section for recording test outcomes"
     - "All 4 mission agents updated with testing responsibilities"
   # The canonical command to run
-  canonical_command: "N/A - workflow documentation changes. Use `.mycelium/bin/mycelium next <mission-path>` to run agents as usual."
+  canonical_command: "N/A - workflow documentation changes. Use `crew/bin/crew next <mission-path>` to run agents as usual."
   # Expected output paths
   expected_outputs:
-    - ".mycelium/missions/PROGRESS_TEMPLATE.yaml"
-    - ".mycelium/CONTRACT.md"
-    - ".mycelium/agents/mission/scientist.md"
-    - ".mycelium/agents/mission/implementer.md"
-    - ".mycelium/agents/mission/verifier.md"
+    - "crew/missions/PROGRESS_TEMPLATE.yaml"
+    - "crew/CONTRACT.md"
+    - "crew/agents/mission/scientist.md"
+    - "crew/agents/mission/implementer.md"
+    - "crew/agents/mission/verifier.md"
   # Any quirks or limitations
   notes:
     - "Default test_mode is NONE - scientist must explicitly upgrade for missions requiring tests"
@@ -257,7 +257,7 @@ maintainer_summary:
 # -------------------------------------------------------------------
 commit_message:
   type: "feat"
-  subject: "integrate testing into mycelium agent workflow"
+  subject: "integrate testing into crew agent workflow"
   body: |
     Add testing support to the 4-agent mission workflow:
     

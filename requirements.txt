@@ -1,4 +1,4 @@
-# Mycelium - AI Agent Workflow Framework
+# Antigravity Crew - Agent Workflow for Antigravity IDE
 # Core dependencies for future roadmap features
 
 # YAML parsing (for YAML-based artifacts)

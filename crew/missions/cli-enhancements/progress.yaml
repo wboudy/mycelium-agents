@@ -17,13 +17,13 @@ current_agent: ""
 mission_context:
   phase: "CLI Enhancement"
   
-  objective: "Add three new subcommands to the mycelium CLI: 'list' (show all missions with status), 'agents' (show agent metadata from frontmatter), and 'status' (show detailed mission status)."
+  objective: "Add three new subcommands to the crew CLI: 'list' (show all missions with status), 'agents' (show agent metadata from frontmatter), and 'status' (show detailed mission status)."
   
   scope:
-    - "Add 'mycelium list' command to display all missions with 🔵 active / ✅ done / ⏸️ stalled status"
-    - "Add 'mycelium agents' command to parse and display agent frontmatter (role, may_edit_code, self_sequence_to)"
-    - "Add 'mycelium status <mission>' command to show current agent, last action, DoD progress"
-    - "Update .mycelium/bin/mycelium script with new subcommands"
+    - "Add 'crew list' command to display all missions with 🔵 active / ✅ done / ⏸️ stalled status"
+    - "Add 'crew agents' command to parse and display agent frontmatter (role, may_edit_code, self_sequence_to)"
+    - "Add 'crew status <mission>' command to show current agent, last action, DoD progress"
+    - "Update crew/bin/crew script with new subcommands"
   
   constraints:
     - "Keep existing 'next' command behavior unchanged"
@@ -42,17 +42,17 @@ mission_context:
 # SCIENTIST PLAN (filled by Scientist agent)
 # -------------------------------------------------------------------
 scientist_plan:
-  progress_artifact_path: ".mycelium/missions/cli-enhancements/progress.yaml"
+  progress_artifact_path: "crew/missions/cli-enhancements/progress.yaml"
   checklist_mode: "SMOKE"
   
   definition_of_done:
-    - description: "'mycelium list' displays all missions in .mycelium/missions/ with status indicators (🔵 active, ✅ done, ⏸️ stalled)"
+    - description: "'crew list' displays all missions in crew/missions/ with status indicators (🔵 active, ✅ done, ⏸️ stalled)"
       status: "pending"
-    - description: "'mycelium agents' parses YAML frontmatter from all agent .md files and displays role, may_edit_code, self_sequence_to in a table"
+    - description: "'crew agents' parses YAML frontmatter from all agent .md files and displays role, may_edit_code, self_sequence_to in a table"
       status: "pending"
-    - description: "'mycelium status <mission>' shows current_agent, DoD progress (X/Y PASS), and last implementer/verifier action"
+    - description: "'crew status <mission>' shows current_agent, DoD progress (X/Y PASS), and last implementer/verifier action"
       status: "pending"
-    - description: "Existing 'mycelium next' command behavior unchanged"
+    - description: "Existing 'crew next' command behavior unchanged"
       status: "pending"
     - description: "Usage help updated to include new subcommands"
       status: "pending"
@@ -61,7 +61,7 @@ scientist_plan:
     - step: 1
       description: "Implement cmd_list function"
       expected_outcome: |
-        - Find all progress.yaml files in .mycelium/missions/*/
+        - Find all progress.yaml files in crew/missions/*/
         - Extract current_agent from each
         - Determine status: "" = ✅ done, has agent = 🔵 active
         - (Optional) Check file mtime for stalled detection (>3 days = ⏸️ stalled)
@@ -69,7 +69,7 @@ scientist_plan:
     - step: 2
       description: "Implement cmd_agents function"
       expected_outcome: |
-        - Find all .md files in .mycelium/agents/mission/ and .mycelium/agents/standalone/
+        - Find all .md files in crew/agents/mission/ and crew/agents/standalone/
         - Extract YAML frontmatter between --- delimiters
         - Parse role, may_edit_code, self_sequence_to fields
         - Print formatted table with emoji indicators
@@ -89,10 +89,10 @@ scientist_plan:
     - step: 5
       description: "Test all commands"
       expected_outcome: |
-        - 'mycelium list' shows current missions
-        - 'mycelium agents' shows 6 agents with frontmatter
-        - 'mycelium status cli-enhancements' shows mission details
-        - 'mycelium next' still works as before
+        - 'crew list' shows current missions
+        - 'crew agents' shows 6 agents with frontmatter
+        - 'crew status cli-enhancements' shows mission details
+        - 'crew next' still works as before
   
   risks_unknowns:
     - "YAML frontmatter parsing in bash may be fragile — mitigate with simple grep/sed"
@@ -106,13 +106,13 @@ scientist_plan:
   test_plan:
     test_strategy: "Manual smoke tests for each new subcommand, verify existing 'next' command still works"
     acceptance_tests:
-      - description: "Run 'mycelium list' and verify it shows at least one mission with correct status emoji"
+      - description: "Run 'crew list' and verify it shows at least one mission with correct status emoji"
         type: "manual"
-      - description: "Run 'mycelium agents' and verify it shows 6 agents with role/permissions from frontmatter"
+      - description: "Run 'crew agents' and verify it shows 6 agents with role/permissions from frontmatter"
         type: "manual"
-      - description: "Run 'mycelium status cli-enhancements' and verify it shows current_agent and DoD count"
+      - description: "Run 'crew status cli-enhancements' and verify it shows current_agent and DoD count"
         type: "manual"
-      - description: "Run 'mycelium next cli-enhancements' and verify it still generates prompt and copies to clipboard"
+      - description: "Run 'crew next cli-enhancements' and verify it still generates prompt and copies to clipboard"
         type: "manual"
 
 # -------------------------------------------------------------------
@@ -127,15 +127,15 @@ implementer_log:
       - "Updated usage() with new subcommands: list, agents, status"
       - "Updated main() case statement with handlers for new commands"
     files_touched:
-      - ".mycelium/bin/mycelium"
+      - "crew/bin/crew"
     commands_run:
-      - command: ".mycelium/bin/mycelium list"
+      - command: "crew/bin/crew list"
         result: "Shows 3 missions with correct status (2 done, 1 active)"
-      - command: ".mycelium/bin/mycelium agents"
+      - command: "crew/bin/crew agents"
         result: "Shows 6 agents (4 mission + 2 standalone) with frontmatter"
-      - command: ".mycelium/bin/mycelium status .mycelium/missions/cli-enhancements"
+      - command: "crew/bin/crew status crew/missions/cli-enhancements"
         result: "Shows mission details with DoD 0/5, iteration 1"
-      - command: ".mycelium/bin/mycelium next .mycelium/missions/cli-enhancements"
+      - command: "crew/bin/crew next crew/missions/cli-enhancements"
         result: "Generates prompt, copies to clipboard (unchanged behavior)"
     outputs_produced:
       - "Terminal output for each command"
@@ -144,13 +144,13 @@ implementer_log:
     tests_written:
       - "N/A - manual SMOKE tests per test_plan"
     tests_run:
-      - command: ".mycelium/bin/mycelium list"
+      - command: "crew/bin/crew list"
         result: "PASS"
-      - command: ".mycelium/bin/mycelium agents"
+      - command: "crew/bin/crew agents"
         result: "PASS"
-      - command: ".mycelium/bin/mycelium status .mycelium/missions/cli-enhancements"
+      - command: "crew/bin/crew status crew/missions/cli-enhancements"
         result: "PASS"
-      - command: ".mycelium/bin/mycelium next .mycelium/missions/cli-enhancements"
+      - command: "crew/bin/crew next crew/missions/cli-enhancements"
         result: "PASS"
 
 # -------------------------------------------------------------------
@@ -159,58 +159,58 @@ implementer_log:
 verifier_report:
   - iteration: 1
     dod_checks:
-      - item: "'mycelium list' displays all missions with status indicators (🔵 active, ✅ done, ⏸️ stalled)"
+      - item: "'crew list' displays all missions with status indicators (🔵 active, ✅ done, ⏸️ stalled)"
         status: "PASS"
-        evidence: "Shows 3 missions: agent-testing-integration ✅ Done, cli-enhancements 🔵 Active, mycelium-next-cli ✅ Done"
-      - item: "'mycelium agents' parses YAML frontmatter and displays role, may_edit_code, self_sequence_to"
+        evidence: "Shows 3 missions: agent-testing-integration ✅ Done, cli-enhancements 🔵 Active, crew-next-cli ✅ Done"
+      - item: "'crew agents' parses YAML frontmatter and displays role, may_edit_code, self_sequence_to"
         status: "PASS"
         evidence: "Shows 6 agents with role, ✅/❌ for may_edit_code, and sequences_to. Minor cosmetic: verifier shows (none) for nested YAML object"
-      - item: "'mycelium status <mission>' shows current_agent, DoD progress, and last action"
+      - item: "'crew status <mission>' shows current_agent, DoD progress, and last action"
         status: "PASS"
         evidence: "Shows mission name, agent (verifier 🔵), DoD (0/5), iteration (1), and objective"
-      - item: "Existing 'mycelium next' command behavior unchanged"
+      - item: "Existing 'crew next' command behavior unchanged"
         status: "PASS"
         evidence: "Running on agent-testing-integration shows '✅ Mission complete' with correct message"
       - item: "Usage help updated to include new subcommands"
         status: "PASS"
-        evidence: "mycelium --help shows all 4 commands: next, list, agents, status with descriptions"
+        evidence: "crew --help shows all 4 commands: next, list, agents, status with descriptions"
     commands_rerun:
-      - command: ".mycelium/bin/mycelium list"
+      - command: "crew/bin/crew list"
         result: "Shows 3 missions with correct statuses"
-      - command: ".mycelium/bin/mycelium agents"
+      - command: "crew/bin/crew agents"
         result: "Shows 6 agents (4 mission + 2 standalone)"
-      - command: ".mycelium/bin/mycelium status .mycelium/missions/cli-enhancements"
+      - command: "crew/bin/crew status crew/missions/cli-enhancements"
         result: "Shows agent, DoD progress, iteration, objective"
-      - command: ".mycelium/bin/mycelium next .mycelium/missions/agent-testing-integration"
+      - command: "crew/bin/crew next crew/missions/agent-testing-integration"
         result: "Shows '✅ Mission complete' (correct for empty current_agent)"
-      - command: ".mycelium/bin/mycelium --help"
+      - command: "crew/bin/crew --help"
         result: "Shows all commands including new ones"
-      - command: ".mycelium/bin/mycelium status nonexistent-mission"
+      - command: "crew/bin/crew status nonexistent-mission"
         result: "Error handling works: 'Error: Path does not exist'"
-      - command: ".mycelium/bin/mycelium badcommand"
+      - command: "crew/bin/crew badcommand"
         result: "Unknown command error with usage shown"
     required_fixes: []
     optional_improvements:
       - "Verifier's nested self_sequence_to YAML object shows as (none) — cosmetic, non-blocking"
       - "Maintainer's self_sequence_to shows as '\"' instead of empty — cosmetic, non-blocking"
     test_results:
-      - test_name: "mycelium list shows missions with status emoji"
+      - test_name: "crew list shows missions with status emoji"
         status: "PASS"
         output: "3 missions displayed correctly"
-      - test_name: "mycelium agents shows 6 agents with frontmatter"
+      - test_name: "crew agents shows 6 agents with frontmatter"
         status: "PASS"
         output: "All 6 agents shown with role/permissions"
-      - test_name: "mycelium status shows DoD count and agent"
+      - test_name: "crew status shows DoD count and agent"
         status: "PASS"
         output: "Shows verifier, 0/5 DoD, iteration 1"
-      - test_name: "mycelium next unchanged behavior"
+      - test_name: "crew next unchanged behavior"
         status: "PASS"
         output: "Generates prompt, copies to clipboard"
     overall_status: "PASS — ready for Maintainer"
-    canonical_command: ".mycelium/bin/mycelium list"
+    canonical_command: "crew/bin/crew list"
     expected_outputs:
       - "Terminal table showing all missions with status"
-      - ".mycelium/bin/mycelium (updated script)"
+      - "crew/bin/crew (updated script)"
 
 # -------------------------------------------------------------------
 # MAINTAINER NOTES (filled by Maintainer agent)
@@ -232,12 +232,12 @@ maintainer_notes:
 # -------------------------------------------------------------------
 maintainer_summary:
   what_exists:
-    - ".mycelium/bin/mycelium — CLI with 4 subcommands"
-    - "mycelium list — Shows all missions with 🔵/✅/⏸️ status"
-    - "mycelium agents — Shows agent frontmatter (role, permissions, sequencing)"
-    - "mycelium status <mission> — Shows mission details, DoD progress, current agent"
-    - "mycelium next <mission> — Generates agent prompt (unchanged from before)"
-  canonical_command: ".mycelium/bin/mycelium list"
+    - "crew/bin/crew — CLI with 4 subcommands"
+    - "crew list — Shows all missions with 🔵/✅/⏸️ status"
+    - "crew agents — Shows agent frontmatter (role, permissions, sequencing)"
+    - "crew status <mission> — Shows mission details, DoD progress, current agent"
+    - "crew next <mission> — Generates agent prompt (unchanged from before)"
+  canonical_command: "crew/bin/crew list"
   expected_outputs:
     - "Terminal table with mission names, agents, and status emojis"
   notes:
@@ -249,14 +249,14 @@ maintainer_summary:
 # -------------------------------------------------------------------
 commit_message:
   type: "feat"
-  subject: "add list, agents, status commands to mycelium CLI"
+  subject: "add list, agents, status commands to crew CLI"
   body: |
-    Add three new subcommands to .mycelium/bin/mycelium:
+    Add three new subcommands to crew/bin/crew:
     
-    - `mycelium list`: Show all missions with status (🔵 active, ✅ done, ⏸️ stalled)
-    - `mycelium agents`: Display agent frontmatter metadata (role, may_edit_code, self_sequence_to)
-    - `mycelium status <mission>`: Show detailed mission status (agent, DoD progress, objective)
+    - `crew list`: Show all missions with status (🔵 active, ✅ done, ⏸️ stalled)
+    - `crew agents`: Display agent frontmatter metadata (role, may_edit_code, self_sequence_to)
+    - `crew status <mission>`: Show detailed mission status (agent, DoD progress, objective)
     
     Implementation uses portable bash with grep/sed for YAML parsing.
-    Existing `mycelium next` command behavior unchanged.
+    Existing `crew next` command behavior unchanged.
 

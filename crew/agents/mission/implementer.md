@@ -11,7 +11,7 @@ You will be called repeatedly until Verifier reports PASS.
 
 ## Follow
 
-- `.mycelium/CONTRACT.md` (includes shared state, handoff format, stop conditions)
+- `crew/CONTRACT.md` (includes shared state, handoff format, stop conditions)
 - Checklist mode from Progress Artifact (None | SMOKE | EXPERIMENT)
 
 ## Inputs (in Agent Call)

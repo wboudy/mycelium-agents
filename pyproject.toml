@@ -1,14 +1,14 @@
 [project]
-name = "mycelium"
+name = "antigravity-crew"
 version = "0.1.0"
-description = "Multi-agent workflow framework for AI-assisted development"
+description = "Finalized agent crew for Antigravity IDE"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
     {name = "Will"}
 ]
-keywords = ["ai", "agents", "workflow", "llm"]
+keywords = ["ai", "agents", "workflow", "llm", "antigravity"]
 
 dependencies = [
     "pyyaml>=6.0",

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# mycelium - CLI for agent workflow automation
-# Usage: mycelium <command> [options]
+# crew - CLI for agent workflow automation
+# Usage: crew <command> [options]
 #
 # Subcommands:
 #   next    Generate and copy the agent prompt for the current mission agent
@@ -19,7 +19,7 @@ CYAN='\033[0;36m'
 NC='\033[0m' # No Color
 
 usage() {
-    echo "Usage: mycelium <command> [options]"
+    echo "Usage: crew <command> [options]"
     echo ""
     echo "Commands:"
     echo "  next [mission-path]    Generate agent prompt for the next agent"
@@ -28,10 +28,10 @@ usage() {
     echo "  status <mission-path>  Show detailed status of a mission"
     echo ""
     echo "Examples:"
-    echo "  .mycelium/bin/mycelium next .mycelium/missions/my-mission"
-    echo "  .mycelium/bin/mycelium list"
-    echo "  .mycelium/bin/mycelium agents"
-    echo "  .mycelium/bin/mycelium status .mycelium/missions/my-mission"
+    echo "  crew/bin/crew next crew/missions/my-mission"
+    echo "  crew/bin/crew list"
+    echo "  crew/bin/crew agents"
+    echo "  crew/bin/crew status crew/missions/my-mission"
 }
 
 # Extract current_agent from progress.yaml using grep/sed (portable approach)
@@ -75,11 +75,11 @@ copy_to_clipboard() {
     fi
 }
 
-# Find the repo root (where .mycelium directory exists)
+# Find the repo root (where crew directory exists)
 find_repo_root() {
     local dir="$PWD"
     while [[ "$dir" != "/" ]]; do
-        if [[ -d "$dir/.mycelium" ]]; then
+        if [[ -d "$dir/crew" ]]; then
             echo "$dir"
             return 0
         fi
@@ -103,11 +103,11 @@ extract_frontmatter_value() {
 cmd_list() {
     local repo_root
     repo_root=$(find_repo_root) || {
-        echo -e "${RED}Error: Not in a mycelium repository${NC}" >&2
+        echo -e "${RED}Error: Not in a crew repository${NC}" >&2
         exit 1
     }
     
-    local missions_dir="$repo_root/.mycelium/missions"
+    local missions_dir="$repo_root/crew/missions"
     
     if [[ ! -d "$missions_dir" ]]; then
         echo -e "${YELLOW}No missions found${NC}"
@@ -171,7 +171,7 @@ cmd_list() {
 cmd_agents() {
     local repo_root
     repo_root=$(find_repo_root) || {
-        echo -e "${RED}Error: Not in a mycelium repository${NC}" >&2
+        echo -e "${RED}Error: Not in a crew repository${NC}" >&2
         exit 1
     }
     
@@ -181,7 +181,7 @@ cmd_agents() {
     echo "───────────────────────────────────────────────────────────────"
     
     # Process mission agents
-    for agent_file in "$repo_root"/.mycelium/agents/mission/*.md; do
+    for agent_file in "$repo_root"/crew/agents/mission/*.md; do
         [[ -f "$agent_file" ]] || continue
         
         local role may_edit sequences_to
@@ -210,7 +210,7 @@ cmd_agents() {
     echo "───────────────────────────────────────────────────────────────"
     
     # Process standalone agents
-    for agent_file in "$repo_root"/.mycelium/agents/standalone/*.md; do
+    for agent_file in "$repo_root"/crew/agents/standalone/*.md; do
         [[ -f "$agent_file" ]] || continue
         
         local role may_edit sequences_to
@@ -259,7 +259,7 @@ cmd_status() {
             progress_file="progress.yaml"
         else
             echo -e "${RED}Error: No mission path provided${NC}" >&2
-            echo "Usage: mycelium status <mission-path>" >&2
+            echo "Usage: crew status <mission-path>" >&2
             exit 1
         fi
     fi
@@ -364,7 +364,7 @@ cmd_next() {
             mission_dir="."
         else
             echo -e "${RED}Error: No mission path provided and no progress.yaml in current directory${NC}" >&2
-            echo "Usage: mycelium next [mission-path]" >&2
+            echo "Usage: crew next [mission-path]" >&2
             exit 1
         fi
     fi
@@ -400,8 +400,8 @@ cmd_next() {
     # Construct the prompt
     local prompt
     prompt="Please follow:
-- \`ai-team/CONTRACT.md\`
-- \`ai-team/agents/mission/${current_agent}.md\`
+- \`crew/CONTRACT.md\`
+- \`crew/agents/mission/${current_agent}.md\`
 
 INPUTS:
 - Progress Artifact: \`${progress_file}\`"
